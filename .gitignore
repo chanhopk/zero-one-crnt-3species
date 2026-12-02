@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.replay.*/
+experiments/
+formal/.lake/
+.DS_Store

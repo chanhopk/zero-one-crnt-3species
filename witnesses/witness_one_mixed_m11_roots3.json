@@ -1,0 +1,346 @@
+{
+  "id": "witness_one_mixed_m11_roots3",
+  "species_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "tier": "T2",
+  "verification_tiers": [
+    "T1",
+    "T2"
+  ],
+  "universe": 42,
+  "reaction_count": 11,
+  "source_count": 7,
+  "active_mixed_terms": 1,
+  "num_positive": 3,
+  "num_positive_nondegenerate": 3,
+  "num_stable": 2,
+  "reactions": [
+    {
+      "reactant": [],
+      "product": [
+        "C"
+      ],
+      "rate": "94"
+    },
+    {
+      "reactant": [],
+      "product": [
+        "A",
+        "B"
+      ],
+      "rate": "12"
+    },
+    {
+      "reactant": [
+        "A"
+      ],
+      "product": [],
+      "rate": "2"
+    },
+    {
+      "reactant": [
+        "A"
+      ],
+      "product": [
+        "A",
+        "B"
+      ],
+      "rate": "15"
+    },
+    {
+      "reactant": [
+        "B"
+      ],
+      "product": [],
+      "rate": "2"
+    },
+    {
+      "reactant": [
+        "B"
+      ],
+      "product": [
+        "A",
+        "B"
+      ],
+      "rate": "15"
+    },
+    {
+      "reactant": [
+        "C"
+      ],
+      "product": [],
+      "rate": "94"
+    },
+    {
+      "reactant": [
+        "A",
+        "B"
+      ],
+      "product": [
+        "A",
+        "C"
+      ],
+      "rate": "1"
+    },
+    {
+      "reactant": [
+        "A",
+        "B"
+      ],
+      "product": [
+        "B",
+        "C"
+      ],
+      "rate": "1"
+    },
+    {
+      "reactant": [
+        "A",
+        "C"
+      ],
+      "product": [],
+      "rate": "47"
+    },
+    {
+      "reactant": [
+        "B",
+        "C"
+      ],
+      "product": [],
+      "rate": "47"
+    }
+  ],
+  "parameters21": [
+    [
+      "12",
+      "15",
+      "0",
+      "0",
+      "2",
+      "1",
+      "47"
+    ],
+    [
+      "12",
+      "15",
+      "0",
+      "0",
+      "2",
+      "1",
+      "47"
+    ],
+    [
+      "94",
+      "0",
+      "0",
+      "2",
+      "94",
+      "47",
+      "47"
+    ]
+  ],
+  "ode": [
+    "-x*y - 47*x*z - 2*x + 15*y + 12",
+    "-x*y + 15*x - 47*y*z - 2*y + 12",
+    "2*x*y - 47*x*z - 47*y*z - 94*z + 94"
+  ],
+  "roots": [
+    {
+      "coordinates_50d": [
+        "1.0000000000000000000000000000000000000000000000000",
+        "1.0000000000000000000000000000000000000000000000000",
+        "0.51063829787234042553191489361702127659574468085106"
+      ],
+      "box": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "24/47",
+          "24/47"
+        ]
+      ],
+      "eliminant_factor": "47*t - 71",
+      "t_interval": [
+        "71/47",
+        "71/47"
+      ],
+      "coordinate_polynomials": [
+        "1",
+        "1",
+        "24/47"
+      ],
+      "det_j_interval": [
+        "-15416",
+        "-15416"
+      ],
+      "det_j_sign": -1,
+      "routh_hurwitz_signs": {
+        "a1": 1,
+        "a2": 1,
+        "a3": 1,
+        "a1*a2-a3": 1
+      },
+      "eigenvalues_real_imag_50d": [
+        [
+          "-199.11161189231215482210821176385600679391143206355",
+          "0.0"
+        ],
+        [
+          "-41.0",
+          "0.0"
+        ],
+        [
+          "-1.8883881076878451778917882361439932060885679364502",
+          "0.0"
+        ]
+      ],
+      "stability": "asymptotically_stable"
+    },
+    {
+      "coordinates_50d": [
+        "2.0000000000000000000000000000000000000000000000000",
+        "2.0000000000000000000000000000000000000000000000000",
+        "0.36170212765957446808510638297872340425531914893617"
+      ],
+      "box": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "2",
+          "2"
+        ],
+        [
+          "17/47",
+          "17/47"
+        ]
+      ],
+      "eliminant_factor": "47*t - 111",
+      "t_interval": [
+        "111/47",
+        "111/47"
+      ],
+      "coordinate_polynomials": [
+        "2",
+        "2",
+        "17/47"
+      ],
+      "det_j_interval": [
+        "6392",
+        "6392"
+      ],
+      "det_j_sign": 1,
+      "routh_hurwitz_signs": {
+        "a1": 1,
+        "a2": 1,
+        "a3": -1,
+        "a1*a2-a3": 1
+      },
+      "eigenvalues_real_imag_50d": [
+        [
+          "-290.64683312726027137097043274050100099084913816352",
+          "0.0"
+        ],
+        [
+          "-34.0",
+          "0.0"
+        ],
+        [
+          "0.64683312726027137097043274050100099084913816351902",
+          "0.0"
+        ]
+      ],
+      "stability": "unstable"
+    },
+    {
+      "coordinates_50d": [
+        "3.0000000000000000000000000000000000000000000000000",
+        "3.0000000000000000000000000000000000000000000000000",
+        "0.29787234042553191489361702127659574468085106382979"
+      ],
+      "box": [
+        [
+          "3",
+          "3"
+        ],
+        [
+          "3",
+          "3"
+        ],
+        [
+          "14/47",
+          "14/47"
+        ]
+      ],
+      "eliminant_factor": "47*t - 155",
+      "t_interval": [
+        "155/47",
+        "155/47"
+      ],
+      "coordinate_polynomials": [
+        "3",
+        "3",
+        "14/47"
+      ],
+      "det_j_interval": [
+        "-11656",
+        "-11656"
+      ],
+      "det_j_sign": -1,
+      "routh_hurwitz_signs": {
+        "a1": 1,
+        "a2": 1,
+        "a3": 1,
+        "a1*a2-a3": 1
+      },
+      "eigenvalues_real_imag_50d": [
+        [
+          "-382.0157473806299299110452440866024188148979259381",
+          "0.0"
+        ],
+        [
+          "-31.0",
+          "0.0"
+        ],
+        [
+          "-0.98425261937007008895475591339758118510207406189553",
+          "0.0"
+        ]
+      ],
+      "stability": "asymptotically_stable"
+    }
+  ],
+  "stability_field": "original mass-action ODE",
+  "source": "witnesses/witness_one_mixed_m11_roots3.json",
+  "replay_command": "./reproduce.sh --witness witness_one_mixed_m11_roots3",
+  "verification": {
+    "T2": {
+      "method": "Exact QQ elimination, rational root isolation and Routh\u2013Hurwitz tests",
+      "verified": true
+    },
+    "T1": {
+      "method": "HomotopyContinuation.certify with Arb interval Jacobians",
+      "julia_version": "1.13.4",
+      "homotopy_continuation_version": "2.24.1",
+      "certified": 3,
+      "stable": 2,
+      "certificate": {
+        "distinct": 3,
+        "distinct_real": 3,
+        "distinct_positive": 3,
+        "candidates_not_certified": 0,
+        "positive_with_inconclusive_determinant": 0
+      }
+    }
+  }
+}
