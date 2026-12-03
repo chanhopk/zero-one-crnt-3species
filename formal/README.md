@@ -1,27 +1,28 @@
-# Lean 4 Formalization (`formal/`)
+# Lean 4 formalization
 
-Standalone Lean 4 (`v4.36.0`) and Mathlib (`v4.36.0`) formalization of the coefficient reductions, 42-reaction polyhedral cone, cubic Routh--Hurwitz criterion, and certified multistable witnesses.
+The standalone package pins Lean and Mathlib to `v4.36.0`. Build from this directory.
 
-## Scope
-
-- `ZeroOneCRNT/Basic.lean` — 49-reaction universe, mass-action vector field, polynomial Jacobian, `standard_reaction_count = 49`, and the five-reaction degenerate continuum.
-- `ZeroOneCRNT/Reduction.lean` — exact `49 -> 21 -> 15` coefficient reductions, global positive `x`-elimination, and Schur-complement identity `det J_21 = -det J_F / D_1`.
-- `ZeroOneCRNT/Cone42.lean` — `standard_reaction_count42 = 42` and exact polyhedral cone equivalence (`equiv_42_cone`: `a_3 <= b_6 + c_6`, `b_3 <= a_6 + c_5`, `c_3 <= a_5 + b_5`).
-- `ZeroOneCRNT/WitnessM5.lean` — classical cubic Routh--Hurwitz spectral theorem (`routhHurwitz_charpoly_root_re_neg`), universal spectral equivalence `det J_f < 0 <->` all characteristic roots have strictly negative real part on all `Coeff21` fields (`det_neg_iff_charpoly_root_re_neg`), and a 21-reaction integer-rate tristable witness.
-- `ZeroOneCRNT/MinimalWitnesses.lean` — seven-reaction bistable (four equilibria) and eight-reaction tristable (five equilibria) witnesses in `U_49`.
-- `ZeroOneCRNT/Cone42Witness.lean` — minimal seven-reaction (`exists_cone42_m7_four_nondeg_pos_ss_bistable`, max rate 12, with reverse reconstruction `cone42M7_pos_ss_iff`), minimal eight-reaction (`exists_cone42_m8_five_nondeg_pos_ss_tristable`, max integer rate 2,830), and archived eleven-reaction (`exists_cone42_m11_five_nondeg_pos_ss_tristable`) witnesses in `U_42`.
-- `ZeroOneCRNT.lean` — entry point printing `#print axioms` on all 79 audited declarations during the build. `reproduce.sh` checks that every reported dependency belongs to `{propext, Classical.choice, Quot.sound}` and that the reports match the named declarations exactly.
-
-## Completeness for the two restricted witnesses
-
-`exists_cone42_m7_exactly_four_pos_ss_bistable` enumerates all positive equilibria of the fixed seven-reaction network in increasing $x$ order. `exists_cone42_m8_exactly_five_pos_ss_tristable` does the same for the fixed eight-reaction network in increasing $z$ order. Both theorems match every positive zero of the original field to a unique point in the list. They certify nondegeneracy and classify the Jacobians at all listed points.
-
-The reverse reconstruction identifies each positive equilibrium with a root of a nonzero quartic or quintic. The previously certified brackets supply four or five distinct projected roots. The respective polynomial degree bounds then exhaust the projected roots, and reconstruction determines the remaining coordinates. Global reaction-count minimality is established by the exact exclusion replays described in `EXCLUSION_GUIDE.md`.
-
-## Build
-
-```bash
-cd formal
+```sh
 lake exe cache get
 lake build ZeroOneCRNT
 ```
+
+Local release preparation. The aggregate Lean source sync and standalone replay are pending.
+
+## T3
+
+- [Basic, reductions, and the restricted cone](ZeroOneCRNT/Reduction.lean) cover the mass-action field, coefficient reductions, positive elimination, and the Schur determinant identity. [WitnessM5](ZeroOneCRNT/WitnessM5.lean) establishes the spectral determinant–Hurwitz equivalence at positive equilibria.
+- [Cone42Witness](ZeroOneCRNT/Cone42Witness.lean) gives the complete positive-equilibrium lists of the fixed seven- and eight-reaction restricted witnesses in `exists_cone42_m7_exactly_four_pos_ss_bistable` and `exists_cone42_m8_exactly_five_pos_ss_tristable`. The original Jacobians are strictly Hurwitz at two and three points, respectively. [FiveSourceWitness](ZeroOneCRNT/FiveSourceWitness.lean) gives the complete list for Table 5. [SingularAlternationDynamics](ZeroOneCRNT/SingularAlternationDynamics.lean) certifies the triple root, transverse spectrum, and cubic coefficient algebra for the physical singular counterexample.
+- [SevenSourceCatalog](ZeroOneCRNT/SevenSourceCatalog.lean), [SpeciesRelabeling](ZeroOneCRNT/SpeciesRelabeling.lean), and [StoichiometricFilters](ZeroOneCRNT/StoichiometricFilters.lean) cover the catalog and structural filters. [SegreProjection](ZeroOneCRNT/SegreProjection.lean) and [SegreNewton](ZeroOneCRNT/SegreNewton.lean) cover the eliminants, multiplicities, signs, and Newton inequalities. [MonomialCertificates](ZeroOneCRNT/MonomialCertificates.lean) proves checker soundness. [ExclusionCertificates](ZeroOneCRNT/ExclusionCertificates.lean) and [SixReactionCertificate](ZeroOneCRNT/SixReactionCertificate.lean) prove two representative physical-rate exclusions.
+
+## Conditional T3
+
+The module prepared for final integration, `LowMixed`, proves `physical_encard_le_three` for fields with at most one active cross-bimolecular production term. The proof uses Mathlib's implicit function theorem and three named hypotheses.
+
+- `DegreeFacts` supplies Brouwer degree, homotopy invariance, additivity, and the regular-zero determinant-sign sum at target zero. [Deimling, Definitions 2.1 and 2.3 and Theorem 3.1](https://djvu.online/file/Oh3BXOAqapepc)
+- `SardFacts` supplies measure-zero critical values for the analytic maps used to select the regular shifts. [Salamon, Theorem 1.2.1](https://people.math.ethz.ch/~salamon/PREPRINTS/difftop.pdf)
+- `SevenMonomialBound` specializes the isolated complex torus root bound to the common seven-monomial support of normalized volume five and to its simple real torus zeros. [Li–Wang, Theorem 1.1](https://www.math.kth.se/math/GRU/2007.2008/SF2716/PAPERS/BKK.Li.pdf)
+
+## Replay boundaries
+
+The [exclusion guide](../EXCLUSION_GUIDE.md) documents the T2 per-orbit replay. The [entry point](ZeroOneCRNT.lean) supplies the release's exact expected set of `#print axioms` reports. [The replay](../reproduce.sh) checks that the build emits each named report exactly once and that all reported axioms belong to `{propext, Classical.choice, Quot.sound}`.

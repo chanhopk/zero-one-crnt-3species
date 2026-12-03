@@ -4,14 +4,16 @@ Reproducibility archive, certified witnesses, exact rational exclusion certifica
 
 > **Chan Ho Park**, *Sharp Bounds, Structural Dichotomies, and Tristability in Three-Species Quadratic Zero-One Reaction Networks* (Department of Chemistry, Sejong University; ORCID: [0009-0008-9127-6243](https://orcid.org/0009-0008-9127-6243)).
 
+Local release preparation. The aggregate Lean source sync and standalone replay are pending.
+
 ## Verification Scope
 
-The archive uses four clearly separated verification layers.
+- **T3 · Lean 4.** The library checks the coefficient reductions, the restricted realizability cone, the Schur identity, and the determinant–Hurwitz equivalence at positive equilibria. It certifies explicit witnesses, including the complete positive-equilibrium lists for the restricted seven- and eight-reaction witnesses, the Table 5 network, and the algebra and spectrum of the singular `(2,2)` counterexample. It also verifies the catalog counts, relabeling and rate normalization, rank and positive-kernel filters, Segre fiber multiplicities, coefficient sign and Newton inequalities, rational certificate soundness, and complete physical-rate exclusions for orbit `7774721` and one six-reaction orbit.
+- **Conditional T3 · Lean 4 with named hypotheses.** Theorem 1.4's upper bound for zero or one active cross-bimolecular production term is formalized assuming Brouwer degree, Sard's theorem, and the isolated torus root bound for the seven-monomial support. The proof covers regularization, both exterior-root cases, parity, counting, and transport to physical rates. See the [Lean scope and assumptions](formal/README.md).
+- **T2 · Exact symbolic replay.** Python replays the eight canonical witnesses and the ten `(r,s)` witnesses, checks the five-source and low-mixed polytope calculations, and verifies the per-orbit rational certificates for the six- and seven-reaction exclusions. The full seven-reaction replay also regenerates and independently cross-checks the catalog and its mixed-volume and generic-degree filters. See the [exclusion guide](EXCLUSION_GUIDE.md).
+- **T1 · Certified numerical replay.** Julia independently certifies the eight canonical witnesses using HomotopyContinuation.jl and Arb interval Jacobians.
 
-- **Lean 4 formalization (`formal/`):** Formalizes the `49 -> 21 -> 15` coefficient reductions, the `U_42` realizability cone, global `x`-elimination and the Schur determinant identity, the five-reaction degenerate continuum, and the cubic Routh–Hurwitz criterion. At positive equilibria of any `Coeff21` field, Lean proves `det J_f < 0 <-> Hurwitz`. It verifies the ordered, nondegenerate equilibria and spectral checks of the explicit integer-rate witnesses. For the restricted seven- and eight-reaction witnesses, the verified lists contain every positive equilibrium, with exactly four and five equilibria, respectively. The original Jacobians are strictly Hurwitz at two and three of these equilibria. The build audits 79 declarations with `#print axioms`, allows only `propext`, `Classical.choice`, and `Quot.sound`, and contains zero `sorry`.
-- **Exact rational/symbolic computation (`witnesses/`, `search/`, `proofs/`):** Replays all eight canonical witnesses over exact rationals, verifies the 16,807 five-source assignments and zero/one-mixed polytopes, proves `m_min(4) = 7` (`m6_s6_exclude.py`, 137,935 six-source orbits) and `m_min(5) = 8` (`m7_s7_enumerate.py`, `m7_s7_close46.py`, `7^7 = 823,543` seven-source networks) across all positive real rates, and verifies all ten attainable `(r, s)` pairs in `U_42` (`verify_joint_rs.py --read-only`).
-- **Interval-arithmetic certification (`witnesses/replay_t1.jl`, `julia/`):** Independently certifies all eight canonical witnesses using `HomotopyContinuation.jl` and Arb interval Jacobians.
-- **Analytic proofs (manuscript):** Supply the BKK upper bound of five, ODE linearization from strict Routh--Hurwitz inequalities, and the Brouwer-degree exterior-root proof of the `(3,3,5,5)` cross-bimolecular threshold.
+The [Lean entry point](formal/ZeroOneCRNT.lean) names the declarations included in the exact-set axiom audit. The replay checks that each named declaration has one report and that all reported dependencies belong to the standard Lean allowlist.
 
 ## Prerequisites & Installation
 
@@ -32,7 +34,7 @@ The archive uses four clearly separated verification layers.
 ## Reproduction Commands
 
 ```bash
-# Default replay, including the Lean axiom allowlist check for 79 declarations
+# Default replay, including an exact-set check of the Lean axiom reports
 ./reproduce.sh
 
 # Computational replay without invoking Lean

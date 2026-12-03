@@ -90,7 +90,7 @@ noncomputable def coeffOfRates (κ : StdReaction → ℝ) (hκ : ∀ e, 0 ≤ κ
   coeff i r := ∑ e : StdReaction, if contributes e i r then κ e else 0
   nonneg i r := Finset.sum_nonneg fun e _ => by split <;> simp [hκ]
 
-private theorem signed_coeffOfRates (κ : StdReaction → ℝ) (hκ : ∀ e, 0 ≤ κ e)
+theorem signed_coeffOfRates (κ : StdReaction → ℝ) (hκ : ∀ e, 0 ≤ κ e)
     (i : Species) (r : Reactant) :
     signed (coeffOfRates κ hκ) i r =
       ∑ e : StdReaction, if e.val.1 = r then κ e * net e i else 0 := by

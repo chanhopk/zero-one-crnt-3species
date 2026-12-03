@@ -1,6 +1,21 @@
 module
 
 public import ZeroOneCRNT.Cone42Witness
+public import ZeroOneCRNT.ExclusionCertificates
+public import ZeroOneCRNT.FiveSourceWitness
+public import ZeroOneCRNT.MonomialCertificates
+public import ZeroOneCRNT.PositiveRateScaling
+public import ZeroOneCRNT.QuinticNewton
+public import ZeroOneCRNT.SegreFiber
+public import ZeroOneCRNT.SegreNewton
+public import ZeroOneCRNT.SegreProjection
+public import ZeroOneCRNT.SourceRateNormalization
+public import ZeroOneCRNT.SevenSourceCatalog
+public import ZeroOneCRNT.SingularAlternationDynamics
+public import ZeroOneCRNT.SingularAlternationWitness
+public import ZeroOneCRNT.SixReactionCertificate
+public import ZeroOneCRNT.StoichiometricFilters
+public import ZeroOneCRNT.SpeciesRelabeling
 
 /-! Root entry point for the three-species zero-one CRNT formalization. -/
 
@@ -91,3 +106,177 @@ public import ZeroOneCRNT.Cone42Witness
 #print axioms ZeroOneCRNT.exists_cone42_m7_four_nondeg_pos_ss_bistable
 #print axioms ZeroOneCRNT.exists_cone42_m7_exactly_four_pos_ss_bistable
 #print axioms ZeroOneCRNT.cone42M7_det_neg_iff_charpoly_root_re_neg
+
+#print axioms ZeroOneCRNT.orbit7774721_f
+#print axioms ZeroOneCRNT.orbit7774721_matrix_mulVec
+#print axioms ZeroOneCRNT.orbit7774721_eval_eliminant
+#print axioms ZeroOneCRNT.orbit7774721_eliminant_coeff_five_pos
+#print axioms ZeroOneCRNT.orbit7774721_cubic_sum
+#print axioms ZeroOneCRNT.orbit7774721_cubic_sum_neg
+#print axioms ZeroOneCRNT.orbit7774721_cubic_certificate
+#print axioms ZeroOneCRNT.MonomialCertificates.check_sound
+#print axioms ZeroOneCRNT.MonomialCertificates.orbit7774721_eval_test
+#print axioms ZeroOneCRNT.MonomialCertificates.orbit7774721_check
+#print axioms ZeroOneCRNT.MonomialCertificates.orbit7774721_primitive_certificate
+#print axioms ZeroOneCRNT.orbit7774721_cubic_eq_archived_test
+#print axioms ZeroOneCRNT.orbit7774721_checked_cubic_certificate
+#print axioms ZeroOneCRNT.orbit7774721_eval_eq_zero_of_ss
+#print axioms ZeroOneCRNT.orbit7774721_coord_injOn
+#print axioms ZeroOneCRNT.orbit7774721_eliminant_natDegree_le
+#print axioms ZeroOneCRNT.orbit7774721_no_five_positive_steady_states
+#print axioms ZeroOneCRNT.orbit7774721_no_five_positive_steady_states_physical
+
+#print axioms ZeroOneCRNT.sourceRateScale_pos
+#print axioms ZeroOneCRNT.normalizedSourceRates_pos
+#print axioms ZeroOneCRNT.normalizedSourceRates_eq
+#print axioms ZeroOneCRNT.sourceRate_normalized_f
+#print axioms ZeroOneCRNT.sourceRate_normalized_f_eq_zero_iff
+#print axioms ZeroOneCRNT.sourceRateSteadyStateEquiv
+#print axioms ZeroOneCRNT.sourceRate_normalized_J_f
+#print axioms ZeroOneCRNT.sourceRateDetFactor_pos
+#print axioms ZeroOneCRNT.sourceRate_normalized_detJ_f
+#print axioms ZeroOneCRNT.sourceRate_normalized_detJ_f_sign
+
+#print axioms ZeroOneCRNT.sourceProduct_card
+#print axioms ZeroOneCRNT.sevenSourceCatalogEquiv
+#print axioms ZeroOneCRNT.sevenSourceCatalog_card
+#print axioms ZeroOneCRNT.restrictedSourceProduct_card
+#print axioms ZeroOneCRNT.restrictedSevenSourceCatalog_card
+#print axioms ZeroOneCRNT.sourceIndexed_liftRates_self
+#print axioms ZeroOneCRNT.sevenSourceCatalog_covers
+#print axioms ZeroOneCRNT.restrictedSevenSourceCatalog_covers
+
+
+#print axioms ZeroOneCRNT.relabelComplex_present
+#print axioms ZeroOneCRNT.relabelComplex_molecularity
+#print axioms ZeroOneCRNT.relabelReactant_complex
+#print axioms ZeroOneCRNT.relabelState_positive
+#print axioms ZeroOneCRNT.relabelState_injective
+#print axioms ZeroOneCRNT.relabelState_zero
+#print axioms ZeroOneCRNT.relabel_monomial
+#print axioms ZeroOneCRNT.relabel_net
+#print axioms ZeroOneCRNT.relabel_f
+#print axioms ZeroOneCRNT.relabel_positive_steady_state
+#print axioms ZeroOneCRNT.relabel_dMonomial
+#print axioms ZeroOneCRNT.relabel_J_f
+#print axioms ZeroOneCRNT.relabel_detJ_f
+#print axioms ZeroOneCRNT.relabel_nondegenerate_steady_state
+#print axioms ZeroOneCRNT.relabelNondegeneratePosSSEquiv
+#print axioms ZeroOneCRNT.relabel_catalog_reaction
+#print axioms ZeroOneCRNT.relabel_catalog_rates
+#print axioms ZeroOneCRNT.relabel_catalog_restricted
+
+#print axioms ZeroOneCRNT.fiveSourceRates_support
+#print axioms ZeroOneCRNT.fiveSourceReaction_restricted_distinct_sources
+#print axioms ZeroOneCRNT.fiveSource_f
+#print axioms ZeroOneCRNT.fiveSource_J
+#print axioms ZeroOneCRNT.fiveSource_positive_equilibria
+#print axioms ZeroOneCRNT.fiveSource_det_values
+#print axioms ZeroOneCRNT.fiveSource_unit_routhHurwitz
+
+
+#print axioms ZeroOneCRNT.PositiveRateScaling.scaleRates
+#print axioms ZeroOneCRNT.PositiveRateScaling.scaleRates_pos
+#print axioms ZeroOneCRNT.PositiveRateScaling.scaled_f
+#print axioms ZeroOneCRNT.PositiveRateScaling.scaled_f_eq_zero_iff
+#print axioms ZeroOneCRNT.PositiveRateScaling.steadyStateEquiv
+
+#print axioms ZeroOneCRNT.SixReactionCertificate.field
+#print axioms ZeroOneCRNT.SixReactionCertificate.xMatrix_mulVec
+#print axioms ZeroOneCRNT.SixReactionCertificate.xEliminant_eq
+#print axioms ZeroOneCRNT.SixReactionCertificate.xQuartic_constant
+#print axioms ZeroOneCRNT.SixReactionCertificate.xQuartic_coeff_four
+#print axioms ZeroOneCRNT.SixReactionCertificate.xQuartic_degree
+#print axioms ZeroOneCRNT.SixReactionCertificate.archived_check
+#print axioms ZeroOneCRNT.SixReactionCertificate.archiveTest_eval
+#print axioms ZeroOneCRNT.SixReactionCertificate.signed_coefficients_eq_tests
+#print axioms ZeroOneCRNT.SixReactionCertificate.archived_weighted_sum
+#print axioms ZeroOneCRNT.SixReactionCertificate.no_alternating_signs
+#print axioms ZeroOneCRNT.SixReactionCertificate.x_projection_injOn
+#print axioms ZeroOneCRNT.SixReactionCertificate.xQuartic_eval_eq_zero_of_ss
+#print axioms ZeroOneCRNT.SixReactionCertificate.no_four_positive_steady_states
+#print axioms ZeroOneCRNT.SixReactionCertificate.physicalRateDivisor_pos
+#print axioms ZeroOneCRNT.SixReactionCertificate.physicalConcentrationScale_pos
+#print axioms ZeroOneCRNT.SixReactionCertificate.normalizedPairRates_pos
+#print axioms ZeroOneCRNT.SixReactionCertificate.scaled_physical_rates
+#print axioms ZeroOneCRNT.SixReactionCertificate.no_four_positive_steady_states_physical
+
+#print axioms ZeroOneCRNT.orbit7774721_source_indexed
+
+#print axioms ZeroOneCRNT.massAction_eq_stoich_mulVec
+#print axioms ZeroOneCRNT.reactionFlux_pos
+#print axioms ZeroOneCRNT.stoich_positive_kernel_of_steady_state
+#print axioms ZeroOneCRNT.physical_J_eq_stoich_mul
+#print axioms ZeroOneCRNT.stoich_surjective_of_det_ne_zero
+#print axioms ZeroOneCRNT.stoich_rank_three_of_det_ne_zero
+#print axioms ZeroOneCRNT.no_nondeg_pos_ss_of_separator
+
+#print axioms ZeroOneCRNT.SingularAlternationWitness.rates_restricted
+#print axioms ZeroOneCRNT.SingularAlternationWitness.physical_field
+#print axioms ZeroOneCRNT.SingularAlternationWitness.denominator_pos
+#print axioms ZeroOneCRNT.SingularAlternationWitness.point_positive
+#print axioms ZeroOneCRNT.SingularAlternationWitness.point_one
+#print axioms ZeroOneCRNT.SingularAlternationWitness.physical_reconstruction
+#print axioms ZeroOneCRNT.SingularAlternationWitness.physical_steady_state_iff
+#print axioms ZeroOneCRNT.SingularAlternationWitness.physical_jacobian
+#print axioms ZeroOneCRNT.SingularAlternationWitness.physical_det_on_quadratic
+#print axioms ZeroOneCRNT.SingularAlternationWitness.physical_det_at_middle
+#print axioms ZeroOneCRNT.SingularAlternationWitness.exists_exact_singular_alternation_witness
+
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.projectedNumerator_eval
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.projectedNumerator_rootMultiplicity_one
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.physical_middle_charpoly
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.physical_middle_zero_simple
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.physical_transverse_root_re_neg
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.physical_middle_nonzero_root_re_neg
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.physical_outer_routhHurwitz
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.normalized_residual_cubic_factor_at_one
+#print axioms ZeroOneCRNT.SingularAlternationDynamics.center_cubic_coefficient_algebra
+
+#print axioms ZeroOneCRNT.segreEliminant_eq_zero_of_mulVec
+#print axioms ZeroOneCRNT.SegreFiber.lift_affineLine
+#print axioms ZeroOneCRNT.SegreFiber.two_lifts_independent
+#print axioms ZeroOneCRNT.SegreFiber.three_lifts_independent_or_ruling
+#print axioms ZeroOneCRNT.SegreFiber.affineLine_inFiber
+#print axioms ZeroOneCRNT.SegreFiber.rank_le_two_of_two_fiber_points
+#print axioms ZeroOneCRNT.SegreFiber.rank_le_one_of_independent_lifts
+#print axioms ZeroOneCRNT.SegreFiber.three_fiber_points_rank_le_one_or_ruling
+#print axioms ZeroOneCRNT.SegreFiber.partials_zero_on_ruling
+#print axioms ZeroOneCRNT.SegreFiber.partials_dependent_on_ruling
+#print axioms ZeroOneCRNT.SegreFiber.partials_dependent_of_rank_le_one
+#print axioms ZeroOneCRNT.SegreFiber.partials_dependent_of_three_fiber_points
+#print axioms ZeroOneCRNT.SegreFiber.minor_eq_zero_of_rank_le_two
+#print axioms ZeroOneCRNT.freeSpecies_injective
+#print axioms ZeroOneCRNT.state_eq_of_projectedPair_eq
+#print axioms ZeroOneCRNT.segreLift_projectedPair
+#print axioms ZeroOneCRNT.projectedMatrix_mulVec
+#print axioms ZeroOneCRNT.eval_segreSignedMinors
+#print axioms ZeroOneCRNT.eval_segreEliminant
+#print axioms ZeroOneCRNT.sq_dvd_segreEliminant_of_minors_zero
+#print axioms ZeroOneCRNT.segreEliminant_natDegree_le
+#print axioms ZeroOneCRNT.projectedEliminant_natDegree_le
+#print axioms ZeroOneCRNT.projectedEliminant_zero_of_steady_state
+#print axioms ZeroOneCRNT.physical_projectedEliminant_zero_of_steady_state
+#print axioms ZeroOneCRNT.projectedPartials_eq_J21_columns
+#print axioms ZeroOneCRNT.projectedPair_inFiber
+#print axioms ZeroOneCRNT.detJ21_eq_zero_of_three_in_projected_fiber
+#print axioms ZeroOneCRNT.sq_dvd_projectedEliminant_of_two_in_fiber
+#print axioms ZeroOneCRNT.projectedEliminant_roots_contains
+#print axioms ZeroOneCRNT.projectedEliminant_roots_eq_of_five
+#print axioms ZeroOneCRNT.projectedEliminant_alternating_signs_of_five
+#print axioms ZeroOneCRNT.physical_projectedEliminant_alternating_signs_of_five
+#print axioms ZeroOneCRNT.signed_coeffOfRates
+#print axioms ZeroOneCRNT.monicQuinticAlternatingCoefficient_eq_esymm
+#print axioms ZeroOneCRNT.physical_projectedEliminant_quartic_of_no_empty_source
+
+#print axioms ZeroOneCRNT.QuinticNewton.roots_eq_map_univ
+#print axioms ZeroOneCRNT.QuinticNewton.scaledNewton_one_sos
+#print axioms ZeroOneCRNT.QuinticNewton.esymm_two_sos
+#print axioms ZeroOneCRNT.QuinticNewton.esymm_three_sos
+#print axioms ZeroOneCRNT.QuinticNewton.scaledNewton_four_sos
+#print axioms ZeroOneCRNT.QuinticNewton.scaledNewton_nonneg
+#print axioms ZeroOneCRNT.QuinticNewton.multiset_scaledNewton_nonneg
+#print axioms ZeroOneCRNT.quinticNewtonDifference_nonneg_of_real_roots
+#print axioms ZeroOneCRNT.physical_projectedEliminant_newton_of_five
+#print axioms ZeroOneCRNT.physical_pos_ss_count_le_five_of_nonzero_projection
+#print axioms ZeroOneCRNT.physical_pos_ss_count_le_four_of_no_empty_source

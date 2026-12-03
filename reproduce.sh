@@ -16,7 +16,7 @@ Replay all eight canonical witnesses (exact rational algebra in Python and
 interval arithmetic in Julia), symbolic proof checks (five-source bound,
 zero/one-mixed bounds, self-contained six-reaction exclusion, 46-orbit
 seven-reaction closure, and ten-pair (r,s) classification archive), and the
-Lean 4 formalization with an enforced 79-declaration axiom allowlist check.
+Lean 4 formalization with an exact-set axiom allowlist check.
   --skip-lean         Skip the Lean 4 build and axiom check.
   --full-m7           Regenerate the complete 7^7 seven-reaction enumeration
                       and independent Bernstein face-rank cross-check BEFORE
@@ -78,39 +78,57 @@ fi
 if [[ $lean_status == passed ]]; then
     lean_log="$run_dir/lean_build.log"
     (cd "$repo_dir/formal" && "$LAKE_BIN" build ZeroOneCRNT) 2>&1 | tee "$lean_log"
-    "$PYTHON_BIN" - "$lean_log" "$repo_dir/formal/ZeroOneCRNT.lean" <<'PY'
-import pathlib, re, sys
+    "$PYTHON_BIN" -B - "$lean_log" "$repo_dir/formal/ZeroOneCRNT.lean" <<'PY'
+from pathlib import Path
+import re
+import sys
 
-log_text = pathlib.Path(sys.argv[1]).read_text()
-entry_text = pathlib.Path(sys.argv[2]).read_text()
+log_path, entry_path = map(Path, sys.argv[1:])
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-
-expected = re.findall(r"^#print\s+axioms\s+([A-Za-z0-9_.']+)\s*$", entry_text, flags=re.M)
-if not expected:
-    raise SystemExit("FAIL: No #print axioms declarations found in ZeroOneCRNT.lean")
-if len(expected) != len(set(expected)):
-    raise SystemExit("FAIL: Duplicate #print axioms entries in ZeroOneCRNT.lean")
-
-line_re = re.compile(
-    r"'([A-Za-z0-9_.']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+name = r"[A-Za-z_][A-Za-z0-9_.']*"
+command = re.compile(rf"#print\s+axioms\s+({name})\s*(?:--.*)?")
+report = re.compile(
+    rf"(?:info: .+:\d+:\d+:\s+)?'({name})' "
+    r"(?:depends on axioms: \[([^\[\]]*)\]|does not depend on any axioms)"
 )
-seen = {}
-for m in line_re.finditer(log_text):
-    decl, ax_str = m.group(1), m.group(2)
-    if decl in seen:
-        raise SystemExit(f"FAIL: Duplicate axiom report for {decl}")
-    axioms = {a.strip() for a in (ax_str or "").split(",") if a.strip()}
-    bad = axioms - allowed
-    if bad:
-        raise SystemExit(f"FAIL: Disallowed Lean axiom(s) for {decl}: {sorted(bad)}")
-    seen[decl] = sorted(axioms)
 
-missing = [d for d in expected if d not in seen]
-extra = [d for d in seen if d not in set(expected)]
-if missing:
-    raise SystemExit(f"FAIL: Missing #print axioms reports ({len(missing)}): {missing[:5]}")
-if extra:
-    raise SystemExit(f"FAIL: Unexpected #print axioms reports ({len(extra)}): {extra[:5]}")
+expected = set()
+for number, source_line in enumerate(entry_path.read_text(encoding="utf-8").splitlines(), 1):
+    line = source_line.strip()
+    if not re.match(r"#print\s+axioms\b", line):
+        continue
+    match = command.fullmatch(line)
+    if match is None:
+        raise SystemExit(f"FAIL: Malformed #print axioms command on line {number}")
+    declaration = match[1]
+    if declaration in expected:
+        raise SystemExit(f"FAIL: Duplicate #print axioms command for {declaration}")
+    expected.add(declaration)
+if not expected:
+    raise SystemExit("FAIL: No #print axioms commands found in ZeroOneCRNT.lean")
+
+seen = set()
+for number, log_line in enumerate(log_path.read_text(encoding="utf-8").splitlines(), 1):
+    if "depends on axioms" not in log_line and "does not depend on any axioms" not in log_line:
+        continue
+    match = report.fullmatch(log_line.strip())
+    if match is None:
+        raise SystemExit(f"FAIL: Malformed axiom report on log line {number}")
+    declaration, dependencies = match.groups()
+    if declaration in seen:
+        raise SystemExit(f"FAIL: Duplicate axiom report for {declaration}")
+    axioms = [] if dependencies is None else [part.strip() for part in dependencies.split(",")]
+    if any(not re.fullmatch(name, axiom) for axiom in axioms) or len(axioms) != len(set(axioms)):
+        raise SystemExit(f"FAIL: Malformed axiom list for {declaration}")
+    bad = set(axioms) - allowed
+    if bad:
+        raise SystemExit(f"FAIL: Disallowed Lean axiom(s) for {declaration}: {sorted(bad)}")
+    seen.add(declaration)
+
+missing = sorted(expected - seen)
+extra = sorted(seen - expected)
+if missing or extra:
+    raise SystemExit(f"FAIL: Axiom reports differ from the entry point. Missing: {missing}; extra: {extra}")
 print(f"Lean axiom allowlist check PASSED ({len(seen)}/{len(expected)} declarations, standard axioms only).")
 PY
 elif [[ $lean_status == skipped ]]; then

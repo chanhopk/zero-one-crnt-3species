@@ -1,6 +1,6 @@
 [project]
 name = "zero-one-crnt-3species"
-version = "1.0.0"
+version = "1.1.0"
 description = "Sharp equilibrium bounds, minimal reaction count, and formal verification for three-species quadratic zero-one chemical reaction networks"
 readme = "README.md"
 license = { text = "MIT" }

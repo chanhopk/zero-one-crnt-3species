@@ -1,6 +1,7 @@
 {
   "title": "Sharp Bounds, Structural Dichotomies, and Tristability in Three-Species Quadratic Zero-One Reaction Networks (Code, Certificates, and Lean 4 Formalization)",
-  "description": "Reproducibility archive containing eight canonical certified witnesses (HomotopyContinuation.jl interval certification and exact rational/Sturm algebra), the self-contained exact six-reaction exclusion (137,935 orbits) and seven-reaction exclusion funnel + 46-orbit closure certificates proving m_min(r) = r+3 (r <= 5) and m_min^stab(s) = 2s+2 (s <= 3) in both the 49- and 42-reaction universes, exact certification of S_max = 3 and all ten attainable (r,s) pairs in U_42, algebraic proofs of the source-count ladder (0,0,0,1,2,4,5) and cross-bimolecular production threshold (3,3,5,5), and the standalone Lean 4 / Mathlib formalization (77 audited declarations, zero sorry, standard axioms only).",
+  "description": "Certified witnesses and exact symbolic replay for three-species quadratic zero-one reaction networks. The archive includes six- and seven-reaction exclusion certificates, the ten attainable equilibrium and stability pairs, and a standalone Lean 4 library with conditional formalization of the low-cross-production upper bound. The version 1.1.0 DOI is pending Zenodo publication (TBD).",
+  "version": "1.1.0",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
