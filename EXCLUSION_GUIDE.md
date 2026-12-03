@@ -58,12 +58,22 @@ including **54,660 orbits** and **43 certificates** in $\mathcal U_{42}$.
 
 ## Seven reactions (§5.3)
 
-[`m7_s7_close46.py`](search/algebraic/m7_s7_close46.py) reconstructs three
-quintics per residual orbit with rates $(1,1,1,p,1,q,r)$ in source order.
-It orients the leading coefficient positively, then imposes strict
-alternating coefficients and weak quintic Newton inequalities. It divides
-each test by its largest common $p,q,r$ monomial and positive integer
-content to recover the primitive test. A
+At a putative five-root rate vector, every nonzero specialized projection
+must have strict alternating coefficients when oriented with a positive
+leading coefficient. The initial sign screen in
+[`m7_s7_enumerate.py`](search/algebraic/m7_s7_enumerate.py) tries both
+orientations for each symbolically nonzero projection in the original
+seven rates. In either orientation, every required positive coefficient
+must contain at least one positive monomial coefficient.
+
+For combined certificates, use an axis only if all nonzero monomial
+coefficients of its symbolic leading coefficient have one sign. This fixes
+the orientation throughout the positive rate domain.
+[`m7_s7_close46.py`](search/algebraic/m7_s7_close46.py) reconstructs the
+quintics with rates $(1,1,1,p,1,q,r)$ in source order and uses the fixed
+orientation for the strict coefficient tests and weak quintic Newton
+inequalities. It divides each test by its largest common $p,q,r$ monomial
+and positive integer content to recover the primitive test. A
 [certificate](search/algebraic/m7_s7_close46_certs.json) summand
 `[key,[i,j,k],positive_rational_string]` multiplies the test by $p^iq^jr^k$
 and the positive rational weight. The same coefficientwise contradiction
