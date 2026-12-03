@@ -1,6 +1,8 @@
 module
 
 public import ZeroOneCRNT.MinimalWitnesses
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Tactic.ComputeDegree
 
 set_option linter.style.header false
 
@@ -11,6 +13,24 @@ set_option linter.style.header false
 namespace ZeroOneCRNT
 
 open RatInterval
+
+/-- A nonzero polynomial has no further roots once a list of distinct roots
+reaches its degree bound. -/
+private theorem eq_root_of_natDegree_le {n : ℕ} {p : Polynomial ℝ} (hp : p ≠ 0)
+    (hdegree : p.natDegree ≤ n) {r : Fin n → ℝ} (hinj : Function.Injective r)
+    (hroot : ∀ i, p.eval (r i) = 0) {x : ℝ} (hx : p.eval x = 0) :
+    ∃ i, x = r i := by
+  let roots := Finset.univ.map (⟨r, hinj⟩ : Fin n ↪ ℝ)
+  have hroots : ∀ y ∈ roots, p.eval y = 0 := by
+    intro y hy
+    obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hy
+    exact hroot i
+  have hcard : roots.card = n := by simp [roots]
+  have hall := p.roots_eq_of_natDegree_le_card_of_ne_zero hroots (hcard.symm ▸ hdegree) hp
+  have hmem := (Polynomial.mem_roots hp).mpr hx
+  rw [hall] at hmem
+  obtain ⟨i, _, hi⟩ := Finset.mem_map.mp (Finset.mem_def.mpr hmem)
+  exact ⟨i, hi.symm⟩
 
 /-- C → A, C → AC, B → AC, B → A, B → AB, BC → ∅, BC → C,
 A → ∅, AC → BC, AB → BC, ∅ → C, in certificate order. -/
@@ -309,6 +329,34 @@ private theorem cone42M8_reconstruction (z : ℝ) :
   fin_cases i <;> simp [coord] <;> field_simp [hd] <;>
     simp only [cone42M8Denominator, cone42M8Polynomial] <;> ring
 
+private theorem cone42M8_ss_iff (x y z : ℝ) :
+    f cone42M8Rates (x, y, z) = (0, 0, 0) ↔
+      (x, y, z) = cone42M8Point z ∧ cone42M8Polynomial z = 0 := by
+  constructor
+  · intro hf
+    have h := hf
+    rw [cone42M8_f, Prod.mk.injEq, Prod.mk.injEq] at h
+    obtain ⟨h₁, h₂, h₃⟩ := h
+    have hsum : 16 + (1385 - 1920 * z) * y - (628 + 2830 * z) * x = 0 := by
+      linear_combination h₁ + h₃
+    -- With the sum equation first, the determinant of the system is 4 * D(z).
+    have hx : cone42M8Denominator z * x = 7680 * z + 716 := by
+      unfold cone42M8Denominator
+      linear_combination -(179 + 1920 * z) / 4 * hsum - (1385 - 1920 * z) / 4 * h₂
+    have hy : cone42M8Denominator z * y = 11320 * z := by
+      unfold cone42M8Denominator
+      linear_combination -(2830 * z) / 4 * hsum - (628 + 2830 * z) / 4 * h₂
+    have hd := (cone42M8Denominator_pos z).ne'
+    have hpoint : (x, y, z) = cone42M8Point z := by
+      rw [cone42M8Point]
+      exact Prod.ext ((eq_div_iff hd).mpr (by simpa only [mul_comm] using hx))
+        (Prod.ext ((eq_div_iff hd).mpr (by simpa only [mul_comm] using hy)) rfl)
+    rw [hpoint, cone42M8_reconstruction, Prod.mk.injEq] at hf
+    have hroot := (div_eq_iff (pow_ne_zero 2 hd)).mp hf.1
+    exact ⟨hpoint, by linarith only [hroot]⟩
+  · rintro ⟨hpoint, hroot⟩
+    rw [hpoint, cone42M8_reconstruction, hroot, mul_zero, zero_div, neg_zero]
+
 private def cone42M8Box (i : Fin 5) : RatInterval :=
   let lower : ℚ := ![5823843, 8006379, 8836394, 9702225, 10148579] i
   ⟨lower / 100000000, (lower + 1) / 100000000⟩
@@ -397,6 +445,55 @@ theorem exists_cone42_m8_five_nondeg_pos_ss_tristable :
   refine ⟨liftRates_nonneg cone42M8Reaction _ cone42M8RateList_pos, cone42M8Rates_restricted,
     liftRates_card cone42M8Reaction _ cone42M8Reaction_injective cone42M8RateList_pos, ?_⟩
   simpa only [cone42M8Stable, decide_eq_true_eq] using cone42M8_steady_states
+
+/-- Every positive steady state of the explicit eight-reaction network is one of
+the five certified points, in increasing third-coordinate order. The determinant
+signs and strict Routh–Hurwitz stability refer to the original mass-action field. -/
+theorem exists_cone42_m8_exactly_five_pos_ss_tristable :
+    (∀ e, 0 ≤ cone42M8Rates e) ∧
+    (∀ e, molecularity e.val.2 > 2 → cone42M8Rates e = 0) ∧
+    Nat.card (Function.support cone42M8Rates) = 8 ∧
+    ∃ u : Fin 5 → State, Function.Injective u ∧ StrictMono (fun i => (u i).2.2) ∧
+      (∀ v, Positive v ∧ f cone42M8Rates v = (0, 0, 0) ↔ ∃ i, v = u i) ∧
+      (∀ i, IsNondegeneratePosSS cone42M8Rates (u i)) ∧
+      (∀ i, RouthHurwitzStable (J_f cone42M8Rates (u i)) ↔ i.val % 2 = 0) ∧
+      (∀ i, if i.val % 2 = 0 then detJ_f cone42M8Rates (u i) < 0
+        else 0 < detJ_f cone42M8Rates (u i)) := by
+  obtain ⟨hnonneg, hrestricted, hcard, u, hinj, hmono, hss, hstable, hdet⟩ :=
+    exists_cone42_m8_five_nondeg_pos_ss_tristable
+  refine ⟨hnonneg, hrestricted, hcard, u, hinj, hmono, ?_, hss, hstable, hdet⟩
+  let p : Polynomial ℝ :=
+    Polynomial.C 1557391472640000 * Polynomial.X ^ 5 -
+      Polynomial.C 662162702688000 * Polynomial.X ^ 4 +
+      Polynomial.C 111704152308075 * Polynomial.X ^ 3 -
+      Polynomial.C 9337213216230 * Polynomial.X ^ 2 + Polynomial.C 386284975159 * Polynomial.X -
+      Polynomial.C 6318228872
+  have heval (z : ℝ) : p.eval z = cone42M8Polynomial z := by
+    simp [p, cone42M8Polynomial]
+  have hp : p ≠ 0 := by
+    intro hz
+    have h := heval 0
+    rw [hz] at h
+    norm_num [cone42M8Polynomial] at h
+  have hdegree : p.natDegree ≤ 5 := by
+    dsimp only [p]
+    compute_degree!
+  have hpoint (i : Fin 5) : u i = cone42M8Point (u i).2.2 ∧ p.eval (u i).2.2 = 0 := by
+    rw [heval]
+    exact (cone42M8_ss_iff _ _ _).mp (hss i).2.1
+  intro v
+  constructor
+  · rintro ⟨_, hf⟩
+    obtain ⟨hv, hroot⟩ := (cone42M8_ss_iff v.1 v.2.1 v.2.2).mp hf
+    obtain ⟨i, hi⟩ := eq_root_of_natDegree_le hp hdegree hmono.injective
+      (fun i => (hpoint i).2) ((heval v.2.2).trans hroot)
+    refine ⟨i, ?_⟩
+    calc
+      v = cone42M8Point v.2.2 := hv
+      _ = cone42M8Point (u i).2.2 := congrArg cone42M8Point hi
+      _ = u i := (hpoint i).1.symm
+  · rintro ⟨i, rfl⟩
+    exact ⟨(hss i).1, (hss i).2.1⟩
 
 /-- ∅ → A, B → ∅, AB → ∅, AB → BC, C → AB, AC → ∅, BC → AC. -/
 def cone42M7Reaction : Fin 7 → StdReaction42 :=
@@ -630,6 +727,50 @@ theorem exists_cone42_m7_four_nondeg_pos_ss_bistable :
       · exact hdet.ne'
   exact ⟨u, fun _ _ h => hmono.injective (congrArg Prod.fst h), hmono,
     fun i => (hpoint i).1, fun i => (hpoint i).2.1, fun i => (hpoint i).2.2⟩
+
+/-- Every positive steady state of the explicit seven-reaction network is one of
+the four certified points, in increasing first-coordinate order. The determinant
+signs and strict Routh–Hurwitz stability refer to the original mass-action field. -/
+theorem exists_cone42_m7_exactly_four_pos_ss_bistable :
+    (∀ e, 0 ≤ cone42M7Rates e) ∧
+    (∀ e, molecularity e.val.2 > 2 → cone42M7Rates e = 0) ∧
+    Nat.card (Function.support cone42M7Rates) = 7 ∧
+    ∃ u : Fin 4 → State, Function.Injective u ∧ StrictMono (fun i => (u i).1) ∧
+      (∀ v, Positive v ∧ f cone42M7Rates v = (0, 0, 0) ↔ ∃ i, v = u i) ∧
+      (∀ i, IsNondegeneratePosSS cone42M7Rates (u i)) ∧
+      (∀ i, RouthHurwitzStable (J_f cone42M7Rates (u i)) ↔ i.val % 2 = 0) ∧
+      (∀ i, if i.val % 2 = 0 then detJ_f cone42M7Rates (u i) < 0
+        else 0 < detJ_f cone42M7Rates (u i)) := by
+  obtain ⟨hnonneg, hrestricted, hcard, u, hinj, hmono, hss, hstable, hdet⟩ :=
+    exists_cone42_m7_four_nondeg_pos_ss_bistable
+  refine ⟨hnonneg, hrestricted, hcard, u, hinj, hmono, ?_, hss, hstable, hdet⟩
+  let p : Polynomial ℝ :=
+    Polynomial.C 72 * Polynomial.X ^ 4 - Polynomial.C 1809 * Polynomial.X ^ 3 +
+      Polynomial.C 2818 * Polynomial.X ^ 2 - Polynomial.C 1164 * Polynomial.X +
+      Polynomial.C 144
+  have heval (x : ℝ) : p.eval x = cone42M7Polynomial x := by
+    simp [p, cone42M7Polynomial]
+  have hp : p ≠ 0 := by
+    intro hz
+    have h := heval 0
+    rw [hz] at h
+    norm_num [cone42M7Polynomial] at h
+  have hdegree : p.natDegree ≤ 4 := by
+    dsimp only [p]
+    compute_degree!
+  have hpoint (i : Fin 4) : u i = cone42M7Point (u i).1 ∧ p.eval (u i).1 = 0 := by
+    obtain ⟨hpos, hf, _⟩ := hss i
+    rw [heval]
+    exact (cone42M7_pos_ss_iff _ _ _ hpos).mp hf
+  intro v
+  constructor
+  · rintro ⟨hpos, hf⟩
+    obtain ⟨hv, hroot⟩ := (cone42M7_pos_ss_iff _ _ _ hpos).mp hf
+    obtain ⟨i, hi⟩ := eq_root_of_natDegree_le hp hdegree hmono.injective
+      (fun i => (hpoint i).2) ((heval v.1).trans hroot)
+    exact ⟨i, hv.trans (hi ▸ (hpoint i).1.symm)⟩
+  · rintro ⟨i, rfl⟩
+    exact ⟨(hss i).1, (hss i).2.1⟩
 
 theorem cone42M7_det_neg_iff_charpoly_root_re_neg (u : State) (hp : Positive u)
     (hf : f cone42M7Rates u = (0, 0, 0)) :

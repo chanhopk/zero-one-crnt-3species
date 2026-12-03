@@ -8,7 +8,7 @@ Reproducibility archive, certified witnesses, exact rational exclusion certifica
 
 The archive uses four clearly separated verification layers.
 
-- **Lean 4 formalization (`formal/`):** Formalizes the `49 -> 21 -> 15` coefficient reductions, the `U_42` realizability cone, global `x`-elimination and the Schur determinant identity, the five-reaction degenerate continuum, the classical cubic Routh--Hurwitz spectral theorem, the universal `det J_f < 0 <-> Hurwitz` equivalence on all `Coeff21` fields, and the existence, ordering, nondegeneracy, and spectral Routh--Hurwitz checks of the five minimal/canonical integer-rate witnesses (plus the archived 21-reaction formal witness in `WitnessM5.lean`) including the minimal seven-reaction (`m=7`, max rate 12) and eight-reaction (`m=8`, max rate 2,830) networks in `U_42` (77 declarations audited with `#print axioms`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+- **Lean 4 formalization (`formal/`):** Formalizes the `49 -> 21 -> 15` coefficient reductions, the `U_42` realizability cone, global `x`-elimination and the Schur determinant identity, the five-reaction degenerate continuum, and the cubic Routh–Hurwitz criterion. At positive equilibria of any `Coeff21` field, Lean proves `det J_f < 0 <-> Hurwitz`. It verifies the ordered, nondegenerate equilibria and spectral checks of the explicit integer-rate witnesses. For the restricted seven- and eight-reaction witnesses, the verified lists contain every positive equilibrium, with exactly four and five equilibria, respectively. The original Jacobians are strictly Hurwitz at two and three of these equilibria. The build audits 79 declarations with `#print axioms`, allows only `propext`, `Classical.choice`, and `Quot.sound`, and contains zero `sorry`.
 - **Exact rational/symbolic computation (`witnesses/`, `search/`, `proofs/`):** Replays all eight canonical witnesses over exact rationals, verifies the 16,807 five-source assignments and zero/one-mixed polytopes, proves `m_min(4) = 7` (`m6_s6_exclude.py`, 137,935 six-source orbits) and `m_min(5) = 8` (`m7_s7_enumerate.py`, `m7_s7_close46.py`, `7^7 = 823,543` seven-source networks) across all positive real rates, and verifies all ten attainable `(r, s)` pairs in `U_42` (`verify_joint_rs.py --read-only`).
 - **Interval-arithmetic certification (`witnesses/replay_t1.jl`, `julia/`):** Independently certifies all eight canonical witnesses using `HomotopyContinuation.jl` and Arb interval Jacobians.
 - **Analytic proofs (manuscript):** Supply the BKK upper bound of five, ODE linearization from strict Routh--Hurwitz inequalities, and the Brouwer-degree exterior-root proof of the `(3,3,5,5)` cross-bimolecular threshold.
@@ -32,7 +32,7 @@ The archive uses four clearly separated verification layers.
 ## Reproduction Commands
 
 ```bash
-# Default replay, including the Lean axiom allowlist check for 77 declarations
+# Default replay, including the Lean axiom allowlist check for 79 declarations
 ./reproduce.sh
 
 # Computational replay without invoking Lean

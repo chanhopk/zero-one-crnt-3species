@@ -75,6 +75,7 @@ public import ZeroOneCRNT.Cone42Witness
 #print axioms ZeroOneCRNT.cone42_reconstruction
 #print axioms ZeroOneCRNT.exists_cone42_m11_five_nondeg_pos_ss_tristable
 #print axioms ZeroOneCRNT.exists_cone42_m8_five_nondeg_pos_ss_tristable
+#print axioms ZeroOneCRNT.exists_cone42_m8_exactly_five_pos_ss_tristable
 #print axioms ZeroOneCRNT.cone42M7Reaction
 #print axioms ZeroOneCRNT.cone42M7RateList
 #print axioms ZeroOneCRNT.cone42M7Rates
@@ -88,4 +89,5 @@ public import ZeroOneCRNT.Cone42Witness
 #print axioms ZeroOneCRNT.cone42M7_reconstruction
 #print axioms ZeroOneCRNT.cone42M7_pos_ss_iff
 #print axioms ZeroOneCRNT.exists_cone42_m7_four_nondeg_pos_ss_bistable
+#print axioms ZeroOneCRNT.exists_cone42_m7_exactly_four_pos_ss_bistable
 #print axioms ZeroOneCRNT.cone42M7_det_neg_iff_charpoly_root_re_neg

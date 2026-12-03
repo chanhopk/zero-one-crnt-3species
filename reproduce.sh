@@ -16,7 +16,7 @@ Replay all eight canonical witnesses (exact rational algebra in Python and
 interval arithmetic in Julia), symbolic proof checks (five-source bound,
 zero/one-mixed bounds, self-contained six-reaction exclusion, 46-orbit
 seven-reaction closure, and ten-pair (r,s) classification archive), and the
-Lean 4 formalization with an enforced 77-declaration axiom allowlist check.
+Lean 4 formalization with an enforced 79-declaration axiom allowlist check.
   --skip-lean         Skip the Lean 4 build and axiom check.
   --full-m7           Regenerate the complete 7^7 seven-reaction enumeration
                       and independent Bernstein face-rank cross-check BEFORE
