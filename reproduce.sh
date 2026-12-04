@@ -91,6 +91,7 @@ report = re.compile(
     rf"(?:info: .+:\d+:\d+:\s+)?'({name})' "
     r"(?:depends on axioms: \[([^\[\]]*)\]|does not depend on any axioms)"
 )
+continuation = re.compile(rf"[ \t]+{name}(?:,[ \t]*{name})*[,\]][ \t]*")
 
 expected = set()
 for number, source_line in enumerate(entry_path.read_text(encoding="utf-8").splitlines(), 1):
@@ -108,10 +109,18 @@ if not expected:
     raise SystemExit("FAIL: No #print axioms commands found in ZeroOneCRNT.lean")
 
 seen = set()
-for number, log_line in enumerate(log_path.read_text(encoding="utf-8").splitlines(), 1):
+log_lines = iter(enumerate(log_path.read_text(encoding="utf-8").splitlines(), 1))
+for number, log_line in log_lines:
     if "depends on axioms" not in log_line and "does not depend on any axioms" not in log_line:
         continue
-    match = report.fullmatch(log_line.strip())
+    message = log_line.strip()
+    # Lean can wrap long reports after the opening bracket or a comma.
+    while "depends on axioms: [" in message and message.endswith(("[", ",")):
+        _, following_line = next(log_lines, (None, ""))
+        if continuation.fullmatch(following_line) is None:
+            raise SystemExit(f"FAIL: Malformed axiom report on log line {number}")
+        message += " " + following_line.strip()
+    match = report.fullmatch(message)
     if match is None:
         raise SystemExit(f"FAIL: Malformed axiom report on log line {number}")
     declaration, dependencies = match.groups()

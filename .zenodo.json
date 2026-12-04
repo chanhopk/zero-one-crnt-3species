@@ -1,6 +1,6 @@
 {
   "title": "Sharp Bounds, Structural Dichotomies, and Tristability in Three-Species Quadratic Zero-One Reaction Networks (Code, Certificates, and Lean 4 Formalization)",
-  "description": "Certified witnesses and exact symbolic replay for three-species quadratic zero-one reaction networks. The archive includes six- and seven-reaction exclusion certificates, the ten attainable equilibrium and stability pairs, and a standalone Lean 4 library with conditional formalization of the low-cross-production upper bound. The version 1.1.0 DOI is pending Zenodo publication (TBD).",
+  "description": "Certified witnesses and exact symbolic replay for three-species quadratic zero-one reaction networks. The archive includes six- and seven-reaction exclusion certificates, the ten attainable equilibrium and stability pairs, and a standalone Lean 4 library with conditional formalization of the low-cross-production bounds, stability ceiling, and joint table. The version 1.1.0 DOI is pending Zenodo publication (TBD).",
   "version": "1.1.0",
   "upload_type": "software",
   "license": "MIT",

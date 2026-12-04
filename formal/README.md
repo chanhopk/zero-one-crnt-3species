@@ -7,8 +7,6 @@ lake exe cache get
 lake build ZeroOneCRNT
 ```
 
-Local release preparation. The aggregate Lean source sync and standalone replay are pending.
-
 ## T3
 
 - [Basic, reductions, and the restricted cone](ZeroOneCRNT/Reduction.lean) cover the mass-action field, coefficient reductions, positive elimination, and the Schur determinant identity. [WitnessM5](ZeroOneCRNT/WitnessM5.lean) establishes the spectral determinant–Hurwitz equivalence at positive equilibria.
@@ -17,11 +15,11 @@ Local release preparation. The aggregate Lean source sync and standalone replay 
 
 ## Conditional T3
 
-The module prepared for final integration, `LowMixed`, proves `physical_encard_le_three` for fields with at most one active cross-bimolecular production term. The proof uses Mathlib's implicit function theorem and three named hypotheses.
+[LowMixed](ZeroOneCRNT/LowMixed.lean) proves the cap of three nondegenerate positive steady states with at most one active cross-bimolecular production term. [StabilityCeilingLowMixed](ZeroOneCRNT/StabilityCeilingLowMixed.lean) proves the corresponding cap of two attractors, including singular attractors.
 
-- `DegreeFacts` supplies Brouwer degree, homotopy invariance, additivity, and the regular-zero determinant-sign sum at target zero. [Deimling, Definitions 2.1 and 2.3 and Theorem 3.1](https://djvu.online/file/Oh3BXOAqapepc)
-- `SardFacts` supplies measure-zero critical values for the analytic maps used to select the regular shifts. [Salamon, Theorem 1.2.1](https://people.math.ethz.ch/~salamon/PREPRINTS/difftop.pdf)
-- `SevenMonomialBound` specializes the isolated complex torus root bound to the common seven-monomial support of normalized volume five and to its simple real torus zeros. [Li–Wang, Theorem 1.1](https://www.math.kth.se/math/GRU/2007.2008/SF2716/PAPERS/BKK.Li.pdf)
+[StabilityCeilingUniversal](ZeroOneCRNT/StabilityCeilingUniversal.lean) proves the cap of three attractors for every quadratic zero-one coefficient field and the cap of two when the quadratic coefficient determinant is positive. It also certifies attainment of three attractors in the restricted reaction universe conditional on linearized stability. [StabilityCeilingTableDispatch](ZeroOneCRNT/StabilityCeilingTableDispatch.lean) proves both joint-table exclusions with finite physical counts in `joint_table_finite`. The stronger row assumes all positive equilibria are regular.
+
+The [trust surface](TRUST_SURFACE.md) identifies the named hypotheses used in each theorem. These cover Brouwer degree, Sard's theorem, the BKK bound, local flow existence and uniqueness, linearized stability, center-manifold existence and reduction, and the scalar phase-line criterion. Each hypothesis is an explicit Lean argument.
 
 ## Replay boundaries
 
